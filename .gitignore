@@ -1,0 +1,19 @@
+# секреты
+.env
+.env.*
+!.env.example
+
+# данные
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Python / IDE
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+.idea/
+.vscode/

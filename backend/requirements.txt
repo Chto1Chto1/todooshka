@@ -1,0 +1,12 @@
+aiogram==3.26.0
+aiomysql==0.3.2
+aiosqlite==0.22.1
+APScheduler==3.11.2
+asyncpg==0.31.0
+PyMySQL==1.1.2  # 1.2 несовместим с SQLAlchemy 2.0.48 + aiomysql
+cryptography==51.0.1
+fastapi==0.135.1
+python-dotenv==1.2.2
+SQLAlchemy[asyncio]==2.0.48
+tzdata==2025.3
+uvicorn==0.42.0

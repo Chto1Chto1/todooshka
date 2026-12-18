@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: backend/.env
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - todooshka_data:/data
+
+volumes:
+  todooshka_data:

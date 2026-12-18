@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToDooshka</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="header">
+      <h1 class="header__name">ToDooshka</h1>
+      <span class="header__count" id="total-count" hidden></span>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button type="button" class="tab tab--active" data-tab="tasks">Задачи</button>
+      <button type="button" class="tab" data-tab="subjects">Предметы</button>
+    </nav>
+
+    <p class="error-state" id="error" role="alert" hidden></p>
+
+    <!-- ЗАДАЧИ -->
+    <section id="view-tasks">
+      <div class="filters">
+        <select class="form-input" id="filter-scope" aria-label="Какие задачи показать">
+          <option value="active">Актуальные</option>
+          <option value="done">Выполненные</option>
+          <option value="all">Все</option>
+        </select>
+        <select class="form-input" id="filter-subject" aria-label="Предмет"></select>
+      </div>
+      <button type="button" class="btn btn--primary" id="add-task">Новая задача</button>
+      <div class="list" id="task-list"><p class="empty-state">Загрузка...</p></div>
+    </section>
+
+    <!-- ПРЕДМЕТЫ -->
+    <section id="view-subjects" hidden>
+      <form class="inline-form" id="subject-form">
+        <input class="form-input" id="subject-name" maxlength="64" required
+               placeholder="Например, Базы данных" aria-label="Название предмета" />
+        <button class="btn btn--primary">Добавить</button>
+      </form>
+      <div class="list" id="subject-list"></div>
+    </section>
+  </div>
+
+  <!-- ФОРМА ЗАДАЧИ: создание и редактирование -->
+  <dialog class="dialog" id="task-dialog">
+    <form id="task-form">
+      <h2 class="dialog__title" id="task-form-title"></h2>
+      <label class="form-label" for="task-subject">Предмет</label>
+      <select class="form-input" id="task-subject" required></select>
+      <label class="form-label" for="task-title">Название</label>
+      <input class="form-input" id="task-title" maxlength="200" required
+             placeholder="Сдать лабораторную №5" />
+      <label class="form-label" for="task-description">Описание, если нужно</label>
+      <textarea class="form-input" id="task-description" maxlength="1000" rows="3"></textarea>
+      <label class="form-label" for="task-due">Срок, если есть</label>
+      <input class="form-input" id="task-due" type="date" />
+      <p class="error-state error-state--form" id="task-form-error" role="alert" hidden></p>
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--secondary" id="task-cancel">Отмена</button>
+        <button class="btn btn--primary" id="task-save">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

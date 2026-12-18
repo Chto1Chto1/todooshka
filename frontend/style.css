@@ -1,0 +1,110 @@
+/* Цвета темы задаёт Telegram через переменные --tg-theme-*; справа запасные значения */
+:root {
+  --bg: var(--tg-theme-bg-color, #ffffff);
+  --text: var(--tg-theme-text-color, #1c1c1e);
+  --button: var(--tg-theme-button-color, #2481cc);
+  --button-text: var(--tg-theme-button-text-color, #ffffff);
+  --hint: var(--tg-theme-hint-color, #707075);
+  --card: var(--tg-theme-secondary-bg-color, #f2f2f7);
+  --done: #248a3d;
+  --urgent: #b25000;
+  --overdue: #d70015;
+  --radius: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  background: var(--bg);
+  color: var(--text);
+  padding: 16px;
+}
+
+.app { max-width: 560px; margin: 0 auto; }
+
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.header__name { font-size: 22px; font-weight: 700; }
+.header__count { font-size: 14px; color: var(--hint); }
+
+/* --- Вкладки --- */
+.tabs { display: flex; background: var(--card); border-radius: var(--radius); padding: 3px; margin-bottom: 14px; }
+.tab {
+  flex: 1; min-height: 40px; border: 0; border-radius: 10px; cursor: pointer;
+  background: none; color: var(--text); font: inherit;
+}
+.tab--active { background: var(--bg); font-weight: 600; }
+
+/* --- Поля --- */
+.form-input {
+  width: 100%; min-height: 44px; padding: 10px 12px;
+  font: inherit; color: var(--text); background: var(--card);
+  border: 1.5px solid transparent; border-radius: 10px;
+}
+textarea.form-input { resize: vertical; }
+.form-label { display: block; font-size: 14px; color: var(--hint); margin: 12px 0 4px; }
+:focus-visible { outline: 2px solid var(--button); outline-offset: 2px; }
+.filters { display: flex; gap: 8px; margin-bottom: 10px; }
+.filters > * { flex: 1; min-width: 0; }
+.inline-form { display: flex; gap: 8px; width: 100%; }
+.inline-form .form-input { flex: 1; min-width: 0; }
+.card .form-input { background: var(--bg); }
+
+/* --- Кнопки --- */
+.btn {
+  min-height: 40px; padding: 8px 14px; border: 0; border-radius: 10px; cursor: pointer;
+  font: inherit; background: var(--bg); color: var(--text);
+}
+.btn:disabled { opacity: .5; }
+.btn--primary { min-height: 44px; background: var(--button); color: var(--button-text); font-weight: 600; }
+#add-task { width: 100%; }
+.btn--round { width: 40px; padding: 0; border-radius: 50%; }
+.btn--done { background: var(--done); color: #fff; }
+
+/* --- Списки --- */
+.list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 12px;
+}
+.card__body { overflow-wrap: anywhere; }
+.card__subject { font-size: 13px; color: var(--hint); }
+.card__title { font-weight: 600; }
+.card__desc { font-size: 15px; white-space: pre-line; margin-top: 2px; }
+.card__due { font-size: 14px; color: var(--hint); margin-top: 2px; }
+.card--urgent .card__due { color: var(--urgent); font-weight: 600; }
+.card--overdue .card__due { color: var(--overdue); font-weight: 600; }
+.card--done .card__title { text-decoration: line-through; color: var(--hint); }
+.card__status {
+  min-height: 40px; padding: 4px 8px;
+  font: inherit; font-size: 14px; color: var(--text); background: var(--bg);
+  border: 0; border-radius: 8px;
+}
+.card__actions { display: flex; gap: 8px; margin-top: 10px; }
+.card__actions > :first-child { margin-right: auto; }
+
+.empty-state { text-align: center; color: var(--hint); padding: 28px 0; }
+.error-state {
+  color: var(--overdue); background: var(--card);
+  border-radius: var(--radius); padding: 12px; margin-bottom: 14px;
+}
+.error-state--form { margin: 12px 0 0; }
+
+/* --- Окно задачи --- */
+.dialog {
+  width: calc(100% - 24px); max-width: 520px; margin: auto;
+  border: 0; border-radius: 16px; padding: 18px;
+  background: var(--bg); color: var(--text);
+}
+.dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.dialog__title { font-size: 19px; }
+.dialog__actions { display: flex; gap: 8px; margin-top: 18px; }
+.dialog__actions > * { flex: 1; min-height: 44px; }
+.btn--secondary { background: var(--bg); }
+.dialog .btn--secondary { background: var(--card); }
+
+@media (prefers-color-scheme: dark) {
+  :root { --done: #2f9e4f; --urgent: #ff9f0a; --overdue: #ff6961; }
+}
